@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Assignment 4</title>
+<style>
+    /* General Page Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+.task-section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+
+button {
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    margin: 5px 5px 5px 0;
+}
+
+
+button:hover { background-color: #0056b3; }
+.btn-green { background-color: #28a745; }
+.btn-green:hover { background-color: #218838; }
+.btn-red { background-color: #dc3545; }
+.btn-red:hover { background-color: #c82333; }
+
+
+input[type="text"] {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+}
+
+
+/* Specific Task Styles */
+.highlight-text {
+    font-weight: bold;
+    color: #007bff;
+}
+
+
+.box {
+    border: 1px solid #ddd;
+    background: #fafafa;
+    min-height: 100px;
+    padding: 10px;
+    margin-bottom: 10px;
+    list-style-type: none;
+}
+
+
+.alert-box {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+
+.timer-part {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #eee;
+}
+
+
+/* Event Delegation Styles */
+#delegation-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+
+#delegation-list li {
+    background: #eee;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+
+#delegation-list li:hover {
+    background: #ddd;
+}
+
+
+#delegation-list li.completed {
+    text-decoration: line-through;
+    background-color: #d4edda;
+    color: #155724;
+}
+
+
+
+
+</style>
+</head>
+<body>
+    <header>
+        <h1>DOM Assignment 4</h1>
+        <p>Follow the instructions in <code>INSTRUCTIONS.md</code> to complete the tasks below.</p>
+    </header>
+
+
+    <main>
+       
+
+        <!-- Task 1: Keyboard Events -->
+        <section class="task-section">
+            <h2>Task 1: Keyboard Events</h2>
+            <ul id="chat-messages" class="box">
+                <!-- Messages will appear here -->
+            </ul>
+            <input type="text" id="chat-input" placeholder="Type a message and press Enter...">
+        </section>
+
+
+        <!-- Task 2: Timers -->
+        <section class="task-section">
+            <h2>Task 2: Timers</h2>
+           
+            <div class="timer-part">
+                <h3>setTimeout</h3>
+                <button id="alert-btn">Show Alert</button>
+                <div id="alert-msg" class="alert-box">
+                    Action successful! This will disappear in 3 seconds.
+                </div>
+            </div>
+
+
+            <div class="timer-part">
+                <h3>setInterval</h3>
+                <p>Counter: <span id="counter-display">0</span></p>
+                <button id="start-btn" class="btn-green">Start</button>
+                <button id="stop-btn" class="btn-red">Stop</button>
+            </div>
+        </section>
+
+
+         <!-- Task 3: Local Storage (Placed at top for greeting) -->
+        <section class="task-section">
+            <h2>Task 3: Local Storage</h2>
+            <p>Welcome back, <span id="greeting-name" class="highlight-text">Guest</span>!</p>
+            <input type="text" id="name-input" placeholder="Enter your name">
+            <button id="save-btn">Save Name</button>
+        </section>
+
+
+        <!-- Task 4: Event Delegation -->
+        <section class="task-section">
+            <h2>Task 4: Event Delegation</h2>
+            <p>Click on the items to toggle their status.</p>
+            <ul id="delegation-list">
+                <li>Item 1</li>
+                <li>Item 2</li>
+                <li>Item 3</li>
+                <li>Item 4</li>
+            </ul>
+        </section>
+    </main>
+
+
+    <script>
+        const input=document.getElementById('chat-input')
+         const ul=document.getElementById('chat-messages')
+         input.addEventListener("keydown",function(e){
+         if((e.key === 'Enter')){
+            const li=document.createElement('li')
+            li.textContent=input.value;
+            ul.appendChild(li);
+            input .value = ""
+         }   
+         })
+
+
+
+         const btn=document.getElementById('alert-btn')
+         const msg=document.getElementById('alert-msg')
+         btn.addEventListener('click',()=>{
+            msg.style.display='black';
+            setTimeout(()=>{
+                 msg.style.display='none';      
+            },3000)
+         })
+
+         const start_btn =document.getElementById('start-btn')
+          const stop_btn=document.getElementById('stop-btn')
+           const counter=document.getElementById('counter-display')
+           let count=0
+           let timerId
+            start_btn.addEventListener('click',()=>{
+                timerId=setInterval(()=>{
+                    count++
+                    counter.textContent=count;
+                },1000)
+            })
+            stop_btn.addEventListener('click',()=>{
+             clearInterval(timerId)  
+            })
+
+
+            const name_input=document.getElementById('name-input')
+             const save_btn=document.getElementById('save-btn')
+              const greeting_name=document.getElementById('greeting-name')
+              const savedName=localStorage.getItem('savedName')
+              if(savedName){
+                greeting_name.textContent=savedName
+              }
+              save_btn.addEventListener('click',()=>{
+                const value=name_input.value;
+                 localStorage.setItem("savedName", value)
+                  greeting_name.textContent=value;
+              })
+
+
+              const delegation=document.getElementById('delegation-list');
+              delegation.addEventListener("click",(e)=>{
+                if((e.target.tagName === 'LI')){
+                 e.target.classList.toggle("completed");   
+                }
+              })
+
+    </script>
+</body>
+</html>
+
+
+

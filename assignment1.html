@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple JS DOM Practice</title>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+
+.task-section {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+
+h2 {
+    margin-top: 0;
+    color: #555;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+
+.content-box {
+    background-color: #fafafa;
+    border: 1px dashed #bbb;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+
+ul {
+    padding-left: 20px;
+}
+
+
+code {
+    background-color: #eee;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: monospace;
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+
+    <header>
+        <h1>JavaScript DOM Practice</h1>
+        <p>Complete the tasks in <code>script.js</code>. Open the browser console to see outputs.</p>
+    </header>
+
+
+    <main>
+        <!-- Task 1: Selection & Text Reading -->
+        <section class="task-section">
+            <h2>Task 1: Select & Read</h2>
+            <div class="content-box">
+                <h3 id="main-heading">Welcome Student!</h3>
+                <p id="sub-text">JavaScript is fun and easy to learn.</p>
+                <ul id="color-list">
+                    <li>Red</li>
+                    <li>Green</li>
+                    <li>Blue</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- Task 2: Modifying Text -->
+        <section class="task-section">
+            <h2>Task 2: Change Text</h2>
+            <div class="content-box">
+                <p id="message">This text will be changed.</p>
+                <p id="info">Original info message.</p>
+            </div>
+        </section>
+
+
+        <!-- Task 3: Changing Colors & Styles -->
+        <section class="task-section">
+            <h2>Task 3: Change Colors</h2>
+            <div class="content-box">
+                <h3 id="color-box">Style Me!</h3>
+                <p id="highlight">Make my background different.</p>
+                <p id="text-size">Make this text larger.</p>
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+        const head=document.getElementById("main-heading");
+        console.log(head)
+        const para=document.getElementById("sub-text");
+        console.log(para)
+        const ul=document.querySelectorAll('#color-list li')
+        console.log(ul.length)
+
+
+        const para1=document.getElementById('message')
+        para1.textContent='Hello from JavaScript!'
+        const para2=document.getElementById('info ')
+        para1.textContent= "This information has been updated."
+
+
+        const heading=document.getElementById('color-box')
+        heading.style.color='blue'
+         const para3=document.getElementById('highlight')
+        para3.style.backgroundColor='yellow'
+         const para4=document.getElementById('text-size')
+        para4.style.fontSize='24px'
+        para4.style.color='red'
+    </script>
+</body>
+</html>
+
+
+
